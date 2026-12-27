@@ -35,7 +35,9 @@ class WelcomeController extends Controller
     }
     
     public function imageView(Request $r){
-        if($r->imageUrl && is_numeric($r->weight) && is_numeric($r->height)){
+        // Security: only images from our own upload folder, never remote URLs or other server files.
+        $isUpload = is_string($r->imageUrl) && preg_match('#^public/medies/[\w\-./]+\.(jpe?g|png|gif|webp)$#i', $r->imageUrl) && !str_contains($r->imageUrl, '..');
+        if($isUpload && is_numeric($r->weight) && is_numeric($r->height) && min($r->weight,$r->height) >= 1 && max($r->weight,$r->height) <= 2000){
           $image = Image::make($r->imageUrl)->fit($r->weight,$r->height)->response();
         }else{
           $image = Image::make('public/medies/noimage.jpg')->fit(200,200)->response();
@@ -220,14 +222,15 @@ class WelcomeController extends Controller
       
       //->select(['id','name','slug','addedby_id','created_at'])
       //->whereDate('created_at','<=',date('Y-m-d'))
+      ->orderByDesc('id')
       ->paginate(24);
-        
+
       collect($products->items())->map(function($item){
             $item->category_name =implode(' - ', $item->productCategories->pluck('name')->toArray());
             unset($item->productCategories);
             return $item;
         });
-        
+
       return view(welcomeTheme().'products.categoryProducts',compact('category','products','subCategories'));
     }
 
@@ -487,7 +490,12 @@ class WelcomeController extends Controller
               }
           }
         })
-        ->paginate(24);
+        ->latest()
+        ->orderByDesc('id')
+        ->paginate(12)->appends([
+          'search'=>$r->search,
+          'category'=>$r->category,
+        ]);
 
       return view(welcomeTheme().'products.productSearch',compact('products'));
 
@@ -510,8 +518,8 @@ class WelcomeController extends Controller
               $q2->where('name','LIKE','%'.$search.'%');
           });
         })
+        ->with('imageFile')
         ->latest()
-        ->take(8)
         ->get();
       }
 

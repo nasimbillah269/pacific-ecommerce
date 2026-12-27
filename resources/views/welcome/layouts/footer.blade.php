@@ -67,6 +67,38 @@
       </div>
     </div>
 
+    {{-- Same four featured categories as the home page, with their sub categories --}}
+    @php
+        $footerCategories = App\Models\Attribute::latest()
+            ->where('type', 0)
+            ->where('status', 'active')
+            ->where('fetured', true)
+            ->with(['subctgs' => function($q){ $q->where('status', 'active')->orderBy('id'); }])
+            ->limit(4)
+            ->get();
+    @endphp
+    @if($footerCategories->count() > 0)
+    <div class="row footer-categories">
+      @foreach($footerCategories as $footerCtg)
+      <div class="col-md-3 footer-ctg">
+        <div class="footer-ctg-head">
+          <h6><a href="{{ route('productCategory', $footerCtg->slug ?: Str::slug($footerCtg->name)) }}">{{ $footerCtg->name }}</a></h6>
+          @if($footerCtg->subctgs->count() > 0)
+          <button type="button" class="footer-ctg-toggle collapsed d-md-none" data-bs-toggle="collapse" data-bs-target="#footerCtg{{ $footerCtg->id }}" aria-expanded="false" aria-controls="footerCtg{{ $footerCtg->id }}" aria-label="{{ $footerCtg->name }} sub categories"></button>
+          @endif
+        </div>
+        @if($footerCtg->subctgs->count() > 0)
+        <ul id="footerCtg{{ $footerCtg->id }}" class="footer-ctg-list collapse d-md-block">
+          @foreach($footerCtg->subctgs as $footerSub)
+          <li><a href="{{ route('productCategory', $footerSub->slug ?: Str::slug($footerSub->name)) }}">{{ $footerSub->name }}</a></li>
+          @endforeach
+        </ul>
+        @endif
+      </div>
+      @endforeach
+    </div>
+    @endif
+
     <div class="footer-bottom">
       © 2018-2026 Pacific Nit All Rights Reserved. | Design &amp; Developed by <a href="#">Natore-IT</a>
     </div>

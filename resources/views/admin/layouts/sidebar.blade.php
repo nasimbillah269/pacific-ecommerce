@@ -127,7 +127,7 @@
             </li>--}}
 
             @if( isset(json_decode($roles->permission, true)['clients']['list']) || isset(json_decode($roles->permission, true)['brands']['list']) || isset(json_decode($roles->permission, true)['sliders']['list']) ||
-            isset(json_decode($roles->permission, true)['galleries']['list']) || isset(json_decode($roles->permission, true)['menus']['list']) || isset(json_decode($roles->permission, true)['themeSetting']['list']) )
+            isset(json_decode($roles->permission, true)['galleries']['list']) || isset(json_decode($roles->permission, true)['menus']['list']) )
 
             <li class="navigation-header"><span style="color: #009688; font-weight: bold;">General Unit </span><i class="feather icon-minus"></i></li>
 
@@ -153,10 +153,6 @@
             @endisset--}} @isset(json_decode($roles->permission, true)['menus']['list'])
             <li class=" nav-item {{Request::is('admin/menus*')? 'active' : ''}}">
                 <a href="{{route('admin.menus')}}"><i class="fas fa-bars"></i><span class="menu-title">Menus Setting</span></a>
-            </li>
-            @endisset @isset(json_decode($roles->permission, true)['themeSetting']['list'])
-            <li class=" nav-item {{Request::is('admin/theme-setting*')? 'active' : ''}}">
-                <a href="{{route('admin.themeSetting')}}"><i class="fa-solid fa-sliders"></i><span class="menu-title">Theme Setting</span></a>
             </li>
             @endisset @endif @if( isset(json_decode($roles->permission, true)['adminUsers']['list']) || isset(json_decode($roles->permission, true)['adminRoles']['list']) || isset(json_decode($roles->permission, true)['users']['list']) ||
             isset(json_decode($roles->permission, true)['subscribe']['list']) )

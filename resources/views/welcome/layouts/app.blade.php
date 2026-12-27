@@ -1074,6 +1074,99 @@ ul.cartListMedia li {
     color: #fbfbfb;
 }
 
+/* Footer categories: four columns on desktop, tap-to-open lists on mobile */
+.footer-categories {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+}
+.footer-ctg-head h6 {
+    margin-bottom: 8px;
+    padding-left: 9px;
+    font-size: 13px;
+    font-weight: 700;
+}
+.footer-ctg-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.footer-ctg-list li {
+    position: relative;
+    padding-left: 9px;
+    font-size: 14px;
+    line-height: 20px;
+}
+.footer-ctg-list li::before {
+    content: "-";
+    position: absolute;
+    left: 0;
+    color: #d5e0f7;
+}
+/* line the four columns up with the contact row above */
+@media (min-width: 1200px) {
+    .footer-categories {
+        padding-left: 12.5%;
+        padding-right: 12.5%;
+    }
+}
+.footer-ctg-list a {
+    color: #d5e0f7;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+.footer-ctg-head a {
+    text-decoration: none;
+}
+.footer-ctg-list a:hover,
+.footer-ctg-head a:hover {
+    color: #00ffb1;
+}
+@media (max-width: 767px) {
+    .footer-categories {
+        margin-top: 1.2rem;
+        padding-top: 0;
+    }
+    .footer-ctg {
+        border-bottom: 1px solid rgba(255, 255, 255, .15);
+    }
+    .footer-ctg-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .footer-ctg-head h6 {
+        margin: 0;
+        padding-left: 0;
+    }
+    .footer-ctg-toggle {
+        width: 44px;
+        height: 38px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        font-size: 22px;
+        line-height: 1;
+    }
+    .footer-ctg-toggle::before {
+        content: "\2212";
+    }
+    .footer-ctg-toggle.collapsed::before {
+        content: "+";
+    }
+    .footer-ctg-list li {
+        padding-top: 3px;
+        padding-bottom: 3px;
+    }
+    .footer-ctg-list li:last-child {
+        margin-bottom: 10px;
+    }
+    .site-footer .footer-bottom {
+        border-top: 0;
+    }
+}
+
 /* Footer contact: one item per line on desktop, single compact line on mobile */
 .footer-line .footer-item {
     display: block;

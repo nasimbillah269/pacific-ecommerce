@@ -9,6 +9,14 @@
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+    # SECURITY: only the two index.php front controllers may run as PHP. Any
+    # other .php file (e.g. a web shell dropped in an upload folder) gets 403.
+    RewriteRule ^(?!(public/)?index\.php$).*\.(php[0-9]?|phps|pht|phtml|phar)(/.*)?$ - [F,NC]
+
+    # SECURITY: application source, dependencies and dot-files are never public.
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests?|vendor)/ - [F,NC]
+    RewriteRule (^|/)\.(?!well-known/) - [F]
+
     # Force HTTPS (SSL) - skipped on local development (localhost/127.0.0.1)
     # so the project still runs over plain http:// on XAMPP, while cPanel
     # (a real domain, e.g. pacificnit.com) keeps getting forced to https://
@@ -45,6 +53,18 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
+# Block log files (they leak server paths)
+<FilesMatch "(^error_log|\.log)$">
+    Require all denied
+</FilesMatch>
+
+# Basic browser security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
 # Block artisan file
 <FilesMatch "(artisan)$">
     Require all denied
@@ -62,9 +82,10 @@ Options -Indexes
 RedirectMatch 404 /(\.git|\.env|composer\.json|artisan|server\.php|readme\.md|storage|node_modules)
 
 # Protect against script injections in query strings
+# ("&" must stay allowed: it separates parameters, e.g. ?search=needle&page=2)
 RewriteCond %{QUERY_STRING} base64_encode\(.*\) [OR]
 RewriteCond %{QUERY_STRING} (\<|%3C).*script.*(\>|%3E) [NC,OR]
-RewriteCond %{QUERY_STRING} (\||\&|\;|\'|\") [NC]
+RewriteCond %{QUERY_STRING} (\||\;|\'|\") [NC]
 RewriteRule ^(.*)$ - [F,L]
 
 # php -- BEGIN cPanel-generated handler, do not edit

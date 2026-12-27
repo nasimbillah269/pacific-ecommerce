@@ -1,7 +1,43 @@
 @extends('admin.layouts.app') @section('title')
 <title>{{websiteTitle('Invoice')}}</title>
-@endsection @push('css')
+@endsection @section('contents')
 
+<div class="content-header row">
+    <div class="content-header-left col-md-6 col-12 mb-2">
+        <h3 class="content-header-title mb-0">Invoice</h3>
+        <div class="row breadcrumbs-top">
+            <div class="breadcrumb-wrapper col-12">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard </a></li>
+                    <li class="breadcrumb-item active">Invoice</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    <div class="content-header-right col-md-6 col-12 mb-md-0 mb-2">
+        <div class="btn-group float-md-right" role="group" aria-label="Button group with nested dropdown">
+            <a class="btn btn-outline-primary" href="{{route('admin.orders')}}">Back</a>
+
+            <a class="btn btn-outline-primary" href="{{route('admin.ordersManage',$order->id)}}">Manage</a>
+
+            <button class="btn btn-success" id="PrintAction"><i class="fa fa-print"></i> Print</button>
+
+            <a class="btn btn-outline-primary" href="{{route('admin.invoice',$order->id)}}">
+                <i class="fa-solid fa-rotate"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="content-body">
+    <!-- Basic Elements start -->
+    <section class="basic-elements">
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="col-md-9">
+                <div class="card">
+                    <div class="invoice-inner invoicePage PrintAreaContact">
+{{-- Keep this style inside PrintAreaContact: printThis only copies what is in here --}}
 <style type="text/css">
     .invoice-inner {
         /*box-shadow: 0px 0px 5px #ccc;*/
@@ -106,45 +142,39 @@
             padding: 0;
         }
     }
+
+    @media print {
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+        body {
+            /* bootstrap forces 992px here, which shrinks the invoice on A4 */
+            min-width: 0 !important;
+            font-size: 16px;
+        }
+        html,
+        body {
+            background: #fff !important;
+        }
+        .PrintAreaContact,
+        .PrintAreaContact * {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .PrintAreaContact,
+        .PrintAreaContact .invoice-inner {
+            padding: 0 1px;
+        }
+        .PrintAreaContact .table-responsive {
+            overflow: visible;
+        }
+        /* bootstrap prints every table cell white */
+        .PrintAreaContact tr.headerTable td {
+            background-color: #e2e2e2 !important;
+        }
+    }
 </style>
-
-@endpush @section('contents')
-
-<div class="content-header row">
-    <div class="content-header-left col-md-6 col-12 mb-2">
-        <h3 class="content-header-title mb-0">Invoice</h3>
-        <div class="row breadcrumbs-top">
-            <div class="breadcrumb-wrapper col-12">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard </a></li>
-                    <li class="breadcrumb-item active">Invoice</li>
-                </ol>
-            </div>
-        </div>
-    </div>
-    <div class="content-header-right col-md-6 col-12 mb-md-0 mb-2">
-        <div class="btn-group float-md-right" role="group" aria-label="Button group with nested dropdown">
-            <a class="btn btn-outline-primary" href="{{route('admin.orders')}}">Back</a>
-
-            <a class="btn btn-outline-primary" href="{{route('admin.ordersManage',$order->id)}}">Manage</a>
-
-            <button class="btn btn-success" id="PrintAction"><i class="fa fa-print"></i> Print</button>
-
-            <a class="btn btn-outline-primary" href="{{route('admin.invoice',$order->id)}}">
-                <i class="fa-solid fa-rotate"></i>
-            </a>
-        </div>
-    </div>
-</div>
-
-<div class="content-body">
-    <!-- Basic Elements start -->
-    <section class="basic-elements">
-        <div class="row">
-            <div class="col-md-2"></div>
-            <div class="col-md-9">
-                <div class="card">
-                    <div class="invoice-inner invoicePage PrintAreaContact">
                         <div class="invoiceContainer">
                             <div class="invoice-inner InnerInvoiePage">
                                 <!-- Inline flex (not bootstrap cols) so the layout survives print -->

@@ -273,22 +273,6 @@
              </td>
          </tr>
 
-         <tr>
-             <td>Theme Setting</td>
-             <td>
-                 
-             </td>
-             <td>
-                 
-             </td>
-             <td>
-                
-             </td>
-             <td>
-                 <label>
-                    <input type="checkbox" name="permission[themeSetting][list]" @isset(json_decode($role->permission, true)['themeSetting']['list']) checked @endisset > List</label>
-             </td>
-         </tr>
           <tr>
              <td colspan="5" style="background: #f1f1f1;"></td>
          </tr>

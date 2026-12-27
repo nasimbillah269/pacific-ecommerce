@@ -804,7 +804,6 @@ class AdminController extends Controller
           ]);
   
           if(Hash::check($r->old_password, $user->password)){
-            $user->password_show=$r->password;
             $user->password=Hash::make($r->password);
             $user->update();
             Session()->flash('success','Your Are Successfully Done');
@@ -2442,385 +2441,6 @@ public function brandsAction(Request $r,$action,$id=null){
 
 
 
-    public function themeSetting(Request $r){
-      
-    
-        $offerBanners =PostExtra::where('type',5)->get();
-        $homeDatas =PostExtra::where('type',4)->where('parent_id',null)->orderBy('drag','asc')->get();
-      
-      return view(adminTheme().'theme-setting.themeSetting',compact('homeDatas','offerBanners'));
-    }
-    
-    public function themeSettingAction(Request $r,$action,$id=null){
-        
-        if($action=='banner-update'){
-
-            $check = $r->validate([
-                'banner_img' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-                'banner_title' => 'nullable|max:500',
-                'banner_shortDes' => 'nullable|max:500',
-                'banner_link' => 'nullable|max:100',
-            ]);
-            $offerBanner =PostExtra::where('type',5)->find($id);
-            if(!$offerBanner){
-                Session()->flash('error','Offer Banner Are Not Found');
-                return redirect()->back();
-            }
-            $offerBanner->name=$r->banner_title;
-            $offerBanner->content=$r->banner_shortDes;
-            $offerBanner->banner_link=$r->banner_link;
-            $offerBanner->status=$r->status?'active':'pending';
-            $offerBanner->save();
-            
-            ///////Image UploadStart////////////
-             if($r->hasFile('banner_img')){
-               $file =$r->banner_img;
-               $src  =$offerBanner->id;
-               $srcType  =9;
-               $fileUse  =1;
-               $author=Auth::id();
-               uploadFile($file,$src,$srcType,$fileUse,$author);
-             }
-             ///////Image Upload End////////////
-            
-            
-            Session()->flash('success','Data Updated Successfully Done');
-            return redirect()->back();
-            
-        }
-        
-        if($action=='update-featured-note'){
-            
-            $check = $r->validate([
-                'free_shipping' => 'required|max:300',
-                'money_gurantee' => 'required|max:300',
-                'online_support' => 'required|max:300',
-            ]);
-            $featuredText =PostExtra::where('type',7)->find($id);
-            if(!$featuredText){
-                Session()->flash('error','Featured Text Are Not Found');
-                return redirect()->back();
-            }
-            
-            $featuredText->name=$r->free_shipping;
-            $featuredText->content=$r->money_gurantee;
-            $featuredText->sub_title=$r->online_support;
-            $featuredText->save();
-            
-            Session()->flash('success','Data Updated Successfully Done');
-            return redirect()->back();
-            
-        }
-        
-        if($action=='update-offer-note'){
-
-            $check = $r->validate([
-              'note_title' => 'required',
-              'created_at' => 'required|date',
-            ]);
-            $note =PostExtra::where('type',5)->find($id);
-            if(!$note){
-                Session()->flash('error','Note Are Not Found');
-                return redirect()->back();
-            }
-            
-            $createDate =$r->created_at?Carbon::parse($r->created_at . ' ' . Carbon::now()->format('H:i:s')):Carbon::now();
-            
-            $note->content=$r->note_title;
-            $note->status=$r->status?'active':'inactive';
-            if (!$createDate->isSameDay($note->created_at)) {
-                $note->created_at = $createDate;
-            }
-            $note->save();
-            
-            Session()->flash('success','Your Are Successfully Done');
-            return redirect()->back();
-            
-        }
-        
-        if($action=='delete-offer-note'){
-            $note =PostExtra::where('type',5)->find($id);
-            if(!$note){
-                Session()->flash('error','Note Are Not Found');
-                return redirect()->back();
-            }
-            
-            $note->delete();
-            
-            Session()->flash('success','Your Are Successfully Deleted');
-            return redirect()->back();
-        }
-        
-        if($action=='create'){
-              $postData =PostExtra::where('type',4)->where('status','temp')->where('addedby_id',Auth::id())->first();
-              if(!$postData){
-                $postData =new PostExtra();
-                $postData->type=4;
-                $postData->status='temp';
-                $postData->addedby_id=Auth::id();
-              }
-              $postData->created_at=Carbon::now();
-              $postData->save();
-              return redirect()->route('admin.themeSettingAction',['edit',$postData->id]);
-        }
-        $homedata =PostExtra::where('type',4)->find($id);
-        if(!$homedata){
-            Session()->flash('error','Home Data Not Found');
-            return redirect()->route('admin.themeSetting');
-        }
-        
-        
-        if($action=="update"){
-            
-            $check = $r->validate([
-                'title' => 'required|max:100',
-                'sub_title' => 'nullable|max:100',
-                'data_limit' => 'required|numeric',
-                'data_type' => 'required|numeric',
-                'category_id' => 'nullable|numeric',
-                'image_link' => 'nullable',
-                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            ]);
-            
-            $createDate =$r->created_at?Carbon::parse($r->created_at . ' ' . Carbon::now()->format('H:i:s')):Carbon::now();
-            
-            $homedata->name=$r->title;
-            $homedata->sub_title=$r->sub_title;
-            $homedata->data_limit=$r->data_limit;
-            $homedata->data_type=$r->data_type?:0;
-            $homedata->category_id=$r->category_id;
-            $homedata->image_link=$r->image_link;
-            
-            ///////Image UploadStart////////////
-             if($r->hasFile('image')){
-               $file =$r->image;
-               $src  =$homedata->id;
-               $srcType  =9;
-               $fileUse  =1;
-               $author=Auth::id();
-               uploadFile($file,$src,$srcType,$fileUse,$author);
-             }
-             ///////Image Upload End////////////
-            
-            $homedata->status=$r->status?'active':'inactive';
-            if (!$createDate->isSameDay($homedata->created_at)) {
-                $homedata->created_at = $createDate;
-            }
-            $homedata->save();
-            
-            Session()->flash('success','Data Updated Successfully Done');
-            return redirect()->back();
-
-        }
-        
-        if($action=="delete"){
-            $homedata->homeDataIds()->delete();
-            
-            $userFiles =Media::latest()->where('src_type',9)->where('src_id',$homedata->id)->get();
-            foreach ($userFiles as $media) {
-                if(File::exists($media->file_url)){
-                      File::delete($media->file_url);
-                  }
-                $media->delete();
-            }
-            
-            $homedata->delete();
-            
-            Session()->flash('success','Data Delete Successfully Done!');
-            return redirect()->route('admin.themeSetting');
-        }
-        
-        $searchProducts =null;
-        
-        if($r->ajax()){
-            
-            if($r->type=='search'){
-                
-                $searchProducts =Post::latest()->where('type',2)->where('status','active')->where('stock_status',true)->where('quantity','>',0)
-                ->where(function($q) use($r){
-                    
-                    if($r->type=='search' && $r->key){
-                        $q->where('name','like','%'.$r->key.'%');
-                        $q->orWhere('sku_code','like','%'.$r->key.'%');
-                        $q->orWhere('bar_code','like',$r->key);
-                    }
-
-                })
-                ->select(['id','name','final_price','quantity','sku_code'])
-                ->paginate(25)->appends([
-                  'key'=>$r->key,
-                  'barcode'=>$r->barcode,
-                ]);
-                
-               $datas =view(adminTheme().'purchase.includes.searchResult',compact('searchProducts'))->render();
-                
-                return Response()->json([
-                    'success' => true,
-                    'view' => $datas,
-                ]); 
-            }
-            
-            if($r->type=='addproduct' && $r->id){
-
-               $product =Post::latest()->where('type',2)->where('status','active')->find($r->id);
-
-               if($product){
-                   
-                    $item =PostExtra::where('parent_id',$homedata->id)->where('src_id',$product->id)->first();
-                            
-                    if(!$item){
-                        $item =new PostExtra();
-                        $item->parent_id =$homedata->id;
-                        $item->src_id =$product->id;
-                        $item->type =4;
-                        $item->save();
-                    }
-                    
-               }
-               
-            }
-            
-            $datas =view(adminTheme().'theme-setting.includes.homeProducts',compact('homedata'))->render();
-            
-            return Response()->json([
-                    'success' => true,
-                    'view' => $datas,
-                ]);
-            
-        }
-        
-
-        $categories =Attribute::where('type',0)->where('status','active')->where('parent_id',null)->get(['id','name']);
-        
-        return view(adminTheme().'theme-setting.themeSettingEdit',compact('homedata','searchProducts','categories'));
-    }
-    
-    
-    public function themeSettingEdit(Request $r,$id){
-        
-        $homedata =PostExtra::where('type',4)->find($id);
-        
-        if(!$homedata){
-            Session()->flash('error','Home Data Not Found');
-            return redirect()->route('admin.themeSetting');
-        }
-        
-        if($r->type=="delete"){
-            $homedata->homeDataIds()->delete();
-            $homedata->delete();
-            
-            Session()->flash('success','Data Delete Successfully Done!');
-            return redirect()->route('admin.themeSetting');
-        }
-        
-        $searchProducts =null;
-        
-        if($r->ajax()){
-            
-            if($r->type=='search'){
-                
-                $searchProducts =Post::latest()->where('type',2)->where('status','active')->where('stock_status',true)->where('quantity','>',0)
-                ->where(function($q) use($r){
-                    
-                    if($r->type=='search' && $r->key){
-                        $q->where('name','like','%'.$r->key.'%');
-                        $q->orWhere('sku_code','like','%'.$r->key.'%');
-                        $q->orWhere('bar_code','like',$r->key);
-                    }
-
-                })
-                ->select(['id','name','final_price','quantity','sku_code'])
-                ->paginate(25)->appends([
-                  'key'=>$r->key,
-                  'barcode'=>$r->barcode,
-                ]);
-                
-               $datas =view(adminTheme().'purchase.includes.searchResult',compact('searchProducts'))->render();
-                
-                return Response()->json([
-                    'success' => true,
-                    'view' => $datas,
-                ]); 
-            }
-            
-            if($r->type=='addproduct' && $r->id){
-
-               $product =Post::latest()->where('type',2)->where('status','active')->find($r->id);
-
-               if($product){
-                   
-                    $item =PostExtra::where('parent_id',$homedata->id)->where('src_id',$product->id)->first();
-                            
-                    if(!$item){
-                        $item =new PostExtra();
-                        $item->parent_id =$homedata->id;
-                        $item->src_id =$product->id;
-                        $item->type =4;
-                        $item->save();
-                    }
-                    
-               }
-               
-            }
-            
-            $datas =view(adminTheme().'theme-setting.includes.homeProducts',compact('homedata'))->render();
-            
-            return Response()->json([
-                    'success' => true,
-                    'view' => $datas,
-                ]);
-            
-        }
-        
-        return view(adminTheme().'theme-setting.themeSettingEdit',compact('homedata','searchProducts'));
-    }
-    
-    
-    public function themeSettingUpdate(Request $r,$id){
-        $homedata =PostExtra::where('type',4)->find($id);
-        
-        if(!$homedata){
-            Session()->flash('error','Home Data Not Found');
-            return redirect()->route('admin.themeSetting');
-        }
-        
-        $check = $r->validate([
-            'title' => 'required|max:191',
-            'bg_color' => 'nullable|max:100',
-            'title_color' => 'nullable|max:100',
-            'serial' => 'required|numeric',
-            'limit' => 'required|numeric',
-            'product_view' => 'required|numeric',
-            'product_type' => 'required|numeric',
-            'status' => 'required',
-        ]);
-
-        $homedata->name = $r->title;
-        $homedata->bg_color = $r->bg_color;
-        $homedata->title_color = $r->title_color;
-        $homedata->drag = $r->serial?:0;
-        $homedata->product_limit = $r->limit?:0;
-        $homedata->product_view = $r->product_view?:0;
-        $homedata->product_type = $r->product_type?:0;
-        $homedata->status = $r->status;
-        $homedata->save();
-        
-        if(isset($r->delete)){
-            
-            $homedata->homeDataIds()->whereIn('src_id',$r->delete)->delete();
-            
-        }
-        
-        
-        Session()->flash('success','Data Updated Successfully Done');
-        return redirect()->back();
-        
-    }
-    
-    
-
-
-
   // User Management Function Start
   public function usersAdmin(Request $r){
 
@@ -3010,7 +2630,6 @@ public function brandsAction(Request $r,$action,$id=null){
         }
 
         if(Hash::check($r->old_password, $user->password)){
-          $user->password_show=$r->password;
           $user->password=Hash::make($r->password);
           $user->update();
 
@@ -3143,9 +2762,9 @@ public function brandsAction(Request $r,$action,$id=null){
         $user =new User();
         $user->name =$r->name;
         $user->email =$r->email;
-        $user->password_show=$password;
         $user->password=Hash::make($password);
         $user->save();
+        Session()->flash('success','Customer created. Password (shown only once): '.$password);
       }
       
       return redirect()->route('admin.usersCustomerAction',['edit',$user->id]);
@@ -3214,8 +2833,9 @@ public function brandsAction(Request $r,$action,$id=null){
       //Update User Password Change Start
       if($action=='change-password' && $r->isMethod('post')){
    
+        // Admin accounts always need the old password; a customer's can be reset without it.
         $validator = Validator::make($r->all(), [
-            'old_password' => 'required|string|min:8',
+            'old_password' => $user->admin ? 'required|string' : 'nullable|string',
             'password' => 'required|string|min:8|confirmed|different:old_password',
         ]);
        
@@ -3223,8 +2843,7 @@ public function brandsAction(Request $r,$action,$id=null){
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        if(Hash::check($r->old_password, $user->password)){
-          $user->password_show=$r->password;
+        if((!$user->admin && !$r->filled('old_password')) || Hash::check((string) $r->old_password, $user->password)){
           $user->password=Hash::make($r->password);
           $user->update();
          
@@ -3497,7 +3116,7 @@ public function brandsAction(Request $r,$action,$id=null){
 
       Session()->flash('success','Cache Clear Are Successfully Done!');
 
-      return redirect(url(adminTheme().'/admin/dashboard'));
+      return redirect()->route('admin.dashboard');
 
     }else{
       return redirect()->route('admin.setting','general','type');
@@ -3564,7 +3183,7 @@ public function brandsAction(Request $r,$action,$id=null){
           $month =carbon::now()->format('M');
           $folder = $month.'_'.$year;
 
-          $img =time().'.'.uniqid().'.'.$file->getClientOriginalExtension();
+          $img =time().'.'.uniqid().'.'.$file->extension();
           $path ="medies/".$folder;
           $fullPath ="public/medies/".$folder.'/'.$img;
 
@@ -3592,7 +3211,7 @@ public function brandsAction(Request $r,$action,$id=null){
             $month =carbon::now()->format('M');
             $folder = $month.'_'.$year;
 
-            $img =time().'.'.uniqid().'.'.$file->getClientOriginalExtension();
+            $img =time().'.'.uniqid().'.'.$file->extension();
             $path ="medies/".$folder;
             $fullPath ="public/medies/".$folder.'/'.$img;
             
@@ -3618,7 +3237,7 @@ public function brandsAction(Request $r,$action,$id=null){
             $month =carbon::now()->format('M');
             $folder = $month.'_'.$year;
 
-            $img =time().'.'.uniqid().'.'.$file->getClientOriginalExtension();
+            $img =time().'.'.uniqid().'.'.$file->extension();
             $path ="medies/".$folder;
             $fullPath ="public/medies/".$folder.'/'.$img;
             

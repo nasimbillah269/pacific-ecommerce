@@ -201,9 +201,9 @@
             @endforeach
         </div>
 
-        {{--<div class="mt-4">
-            {{ $products->links() }}
-        </div>--}}
+        <div class="mt-4 mb-4">
+            {{ $products->links('pagination::bootstrap-5') }}
+        </div>
         
     </div>
     

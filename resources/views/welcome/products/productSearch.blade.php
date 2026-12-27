@@ -35,6 +35,9 @@
                         </div>
                         @endforeach
                     </div>
+                    <div class="mt-4 mb-4">
+                        {{$products->links('pagination::bootstrap-5')}}
+                    </div>
                     @else
                     <div class="">
                         <h3 style="color:white;">No Result Found</h3>

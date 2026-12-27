@@ -18,8 +18,8 @@ Route::get('/image/{template?}/{image?}',[WelcomeController::class,'imageView2']
 Route::get('/sitemap.xml',[WelcomeController::class,'siteMapXml'])->name('siteMapXml');
 Route::get('/product.xml',[WelcomeController::class,'productFeedXml'])->name('productFeedXml');
 Route::get('/search',[WelcomeController::class,'search'])->name('search');
-Route::post('/contact-mail',[WelcomeController::class,'contactMail'])->name('contactMail');
-Route::post('/subscribe',[WelcomeController::class,'subscribe'])->name('subscribe');
+Route::post('/contact-mail',[WelcomeController::class,'contactMail'])->name('contactMail')->middleware('throttle:5,1,contact');
+Route::post('/subscribe',[WelcomeController::class,'subscribe'])->name('subscribe')->middleware('throttle:5,1,subscribe');
 
 Route::get('/geo/filter/{id}',[WelcomeController::class,'geo_filter'])->name('geo_filter');
 Route::get('/payments/filter/{id}',[WelcomeController::class,'payment_filter'])->name('payment_filter');
@@ -47,7 +47,7 @@ Route::post('/blog-comments/{id}',[WelcomeController::class,'blogComments'])->na
 Route::any('/login',[AuthController::class,'login'])->name('login');
 Route::any('/forgot-password',[AuthController::class,'forgotPassword'])->name('forgotPassword');
 Route::get('/reset-password/{token}',[AuthController::class,'resetPassword'])->name('resetPassword');
-Route::post('/reset-password-check',[AuthController::class,'resetPasswordCheck'])->name('resetPasswordCheck');
+Route::post('/reset-password-check',[AuthController::class,'resetPasswordCheck'])->name('resetPasswordCheck')->middleware('throttle:5,1,reset');
 Route::any('/register',[AuthController::class,'register'])->name('register');
 Route::post('/log-out',[AuthController::class,'logout'])->name('logout');
 
@@ -67,6 +67,11 @@ Route::get('my-wishlist',[CartController::class,'myWishlist'])->name('myWishlist
 Route::get('my-compare',[CartController::class,'myCompare'])->name('myCompare');
 Route::post('my-coupon-apply',[CartController::class,'couponApply'])->name('couponApply');
 Route::post('order-now/{id}',[CartController::class,'orderNow'])->name('orderNow');
+
+// Short admin URLs go to the dashboard (which asks for login when needed)
+Route::redirect('/admin','/admin-panel/dashboard');
+Route::redirect('/admin/dashboard','/admin-panel/dashboard');
+Route::redirect('/admin-panel','/admin-panel/dashboard');
 
 Route::get('/{slug}',[WelcomeController::class,'pageView'])->name('pageView');
 
@@ -109,8 +114,6 @@ Route::any('/my-profile',[AdminController::class,'myProfile'])->name('myProfile'
 // Medias Library Route
 Route::get('/medias',[AdminController::class,'medies'])->name('medies');
 Route::post('/medias/create',[AdminController::class,'mediesCreate'])->name('mediesCreate');
-Route::middleware(['Exclude_Cookies'])->group(function () {
-});
 
 Route::match(['get','post'],'/medias/edit/{id}',[AdminController::class,'mediesEdit'])->name('mediesEdit');
 Route::get('/medies/delete/{id}',[AdminController::class,'mediesDelete'])->name('mediesDelete');
@@ -212,11 +215,6 @@ Route::get('/galleries',[AdminController::class,'galleries'])->name('galleries')
 Route::any('/galleries/{action}/{id?}',[AdminController::class,'galleriesAction'])->name('galleriesAction');
 // Gallery Route End
 
-
-// Theme Route
-Route::get('/theme-setting',[AdminController::class,'themeSetting'])->name('themeSetting');
-Route::any('/theme-setting/{action}/{id?}',[AdminController::class,'themeSettingAction'])->name('themeSettingAction');
-// Theme Route End
 
 // Menus Route
 Route::get('/menus',[MenusController::class,'menus'])->name('menus');

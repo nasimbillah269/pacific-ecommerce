@@ -197,9 +197,9 @@
                             @csrf
                             <div class="row">
                                 <div class="col-xl-12 col-lg-12 col-md-12 form-group">
-                                    <label for="old_password">Old password </label>
+                                    <label for="old_password">Old password {{$user->admin?'':'(optional)'}}</label>
                                     <div class="input-group">
-                                        <input type="password" class="form-control password" placeholder="Old Password" name="old_password" value="{{$user->password_show?:old('old_password')}}" required="" />
+                                        <input type="password" class="form-control password" placeholder="Old Password" name="old_password" value="" autocomplete="off" {{$user->admin?'required':''}} />
                                         <div class="input-group-append">
                                             <span class="input-group-text showPassword"><i class="fa fa-eye-slash"></i></span>
                                         </div>

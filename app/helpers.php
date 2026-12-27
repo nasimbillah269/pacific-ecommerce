@@ -248,6 +248,15 @@ function pageTemplate($template=null){
 
 function uploadFile($file, $src, $srcType, $fileUse, $author = null, $fileStatus = true) {
 
+    // Security: both the extension sent by the browser and the type detected from the
+    // file's content must be allowed, so a script can never land in the public folder.
+    $allowed = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp', 'pdf', 'docx', 'zip', 'rar', 'mp4', 'webm', 'mov', 'wmv', 'mp3'];
+    $realExt = strtolower((string) $file->guessExtension());
+    if (!in_array(strtolower($file->getClientOriginalExtension()), $allowed, true)
+        || !in_array($realExt, array_merge($allowed, ['qt', 'asf', 'mpga']), true)) {
+        abort(422, 'This file type is not allowed.');
+    }
+
     if ($fileStatus) {
         $media = Media::where('src_type', $srcType)->where('use_Of_file', $fileUse)->where('src_id', $src)->first();
     } else {
@@ -273,7 +282,7 @@ function uploadFile($file, $src, $srcType, $fileUse, $author = null, $fileStatus
     
     $name = basename($file->getClientOriginalName(), '.' . $file->getClientOriginalExtension());
     $fullname = basename($file->getClientOriginalName());
-    $ext = $file->getClientOriginalExtension();
+    $ext = strtolower($file->getClientOriginalExtension());
     $size = $file->getSize();
     $mimeType = $file->getMimeType();
 

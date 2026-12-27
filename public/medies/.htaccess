@@ -1,0 +1,13 @@
+# Upload folder: files here are only ever downloaded, never executed.
+Options -Indexes -ExecCGI
+
+<FilesMatch "(?i)\.(php[0-9]?|phps|pht|phtml|phar|cgi|pl|py|sh|asp|aspx|jsp|shtml|html?|xhtml|js)(\.|$)">
+    Require all denied
+</FilesMatch>
+
+# An uploaded SVG can carry JavaScript; stop it from running when opened directly.
+<IfModule mod_headers.c>
+    <FilesMatch "(?i)\.svg$">
+        Header always set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+    </FilesMatch>
+</IfModule>

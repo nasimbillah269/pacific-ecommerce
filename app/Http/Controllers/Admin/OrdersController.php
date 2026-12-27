@@ -146,12 +146,16 @@ class OrdersController extends Controller
                 $order->order_status=$r->order_status;
                 $orderStatus =$r->order_status;
                 if($orderStatus=='pending' || $orderStatus=='confirmed' || $orderStatus=='shipped' || $orderStatus=='delivered' || $orderStatus=='cancelled' ){
-                    $columD =$orderStatus.'_at';
-                    $columBy =$orderStatus.'_by';
+                    // The orders table names these columns cancel_at / cancel_by
+                    $column =$orderStatus=='cancelled'?'cancel':$orderStatus;
+                    $columD =$column.'_at';
+                    $columBy =$column.'_by';
                     $order[$columD]=Carbon::now();
                     $order[$columBy]=Auth::id();
                 }
             
+                // All or nothing: a failure must not leave stock or items half updated
+                DB::transaction(function() use($order){
                 foreach($order->items as $item){
                     if($item->order_status=='cancelled'){
                         
@@ -202,10 +206,14 @@ class OrdersController extends Controller
                     }elseif($order->order_status=='delivered'){
                     $item->delivered_at=$order->delivered_at;
                     $item->delivered_by=$order->delivered_by;
+                    }elseif($order->order_status=='cancelled'){
+                    $item->cancelled_at=$order->cancel_at;
+                    $item->cancelled_by=$order->cancel_by;
                     }
                     $item->save();
                 }
                 $order->save();
+                });
             }
             //send mail or sms
             
@@ -221,7 +229,7 @@ class OrdersController extends Controller
             }
             //**********Send Mail***************//
 
-            Session()->flash('Success','Order Update Successfully Done!');
+            Session()->flash('success','Order Update Successfully Done!');
             return redirect()->back();
 
         }

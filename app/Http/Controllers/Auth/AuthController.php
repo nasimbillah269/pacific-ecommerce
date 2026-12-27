@@ -11,6 +11,7 @@ use url;
 use Session;
 use Cookie;
 use Socialite;
+use RateLimiter;
 use Redirect,Response;
 use App\Models\User;
 use App\Models\SocialIdentity;
@@ -35,8 +36,8 @@ class AuthController extends Controller
             //Login Post Action
 
             $check = $r->validate([
-            'username' => 'required|max:100',
-            'password' => 'required|max:50'
+            'username' => 'required|string|max:100',
+            'password' => 'required|string|max:50'
             ]);
 
             if(!$check){
@@ -45,6 +46,13 @@ class AuthController extends Controller
             }
 
             $login = $r->username;
+
+            // Brute-force protection: 5 wrong tries per account + IP, then wait a minute.
+            $throttleKey = 'login|'.Str::lower($login).'|'.$r->ip();
+            if(RateLimiter::tooManyAttempts($throttleKey, 5)){
+                Session::flash('loginfail','Too many login attempts. Please try again in '.RateLimiter::availableIn($throttleKey).' seconds.');
+                return back();
+            }
 
             $remember_me  = ( !empty( $r->remember ) )? TRUE : FALSE;
             
@@ -60,6 +68,7 @@ class AuthController extends Controller
 
             if($user){
                 if(Hash::check($r->password, $user->password)){
+                    RateLimiter::clear($throttleKey);
                     Auth::login($user, $remember_me);
 
                     $redirect =Session::get('url.intended');
@@ -71,10 +80,12 @@ class AuthController extends Controller
                     return Redirect()->route('customer.dashboard');
                     
                 }else{
+                    RateLimiter::hit($throttleKey, 60);
                     Session::flash('loginfailP','Your Acounts Password Are Incorrect');
                     return back();
                 }
             }else{
+                RateLimiter::hit($throttleKey, 60);
                 Session::flash('loginfail','Your No Accounts Have With Us');
                 return back();
             }
@@ -111,7 +122,6 @@ class AuthController extends Controller
         $user->mobile=$r->mobile;
         $user->email=$r->email;
         $user->password=Hash::make($r->password);
-        $user->password_show=$r->password;
         $user->country=1;
         $user->save();
 
@@ -295,7 +305,6 @@ class AuthController extends Controller
                 $user->remember_token=null;
                 $user->verify_code=null;
                 $user->password=Hash::make($r->password);
-                $user->password_show=$r->password;
                 $user->save();
 
                 Auth::loginUsingId($user->id);
@@ -539,7 +548,6 @@ class AuthController extends Controller
                        'name'  => $providerUser->getName(),
                        'email_verified_at' => Carbon::now(),
                        'password'=> Hash::make($rand),
-                       'password_show'=> $rand,
                    ]);
   
                     $user->profile_photo_path = $providerUser->getAvatar();
