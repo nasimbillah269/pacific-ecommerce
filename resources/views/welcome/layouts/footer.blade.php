@@ -35,7 +35,9 @@
 
 
     <!-- WhatsApp -->
-    <a href="#"
+    <a href="https://wa.me/8801722955573"
+       target="_blank"
+       rel="noopener noreferrer"
        style="background-color:#25D366; color:#fff;"
        aria-label="WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
