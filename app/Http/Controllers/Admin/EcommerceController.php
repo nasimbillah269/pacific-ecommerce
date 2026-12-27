@@ -27,7 +27,6 @@ use App\Models\Attribute;
 use App\Models\Permission;
 use App\Models\PostAttribute;
 use GuzzleHttp\Client;
-use Intervention\Image\Facades\Image;
 
 use Illuminate\Validation\Rule;
 use App\Http\Controllers\Controller;
@@ -199,8 +198,8 @@ class EcommerceController extends Controller
             'brand' => 'nullable|numeric',
             'tags.*' => 'nullable|numeric',
             'branchs.*' => 'nullable|numeric',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
-            'gallery_image.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'gallery_image.*' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
         ]);
 
         if(!$check){
@@ -920,8 +919,8 @@ class EcommerceController extends Controller
             'name' => 'required|max:191',
             'seo_title' => 'nullable|max:200',
             'seo_description' => 'nullable|max:200',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
-            'banner' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'banner' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
         ]);
         
         $createDate = $r->created_at ? Carbon::parse($r->created_at . ' ' . Carbon::now()->format('H:i:s')) : Carbon::now();
@@ -1336,7 +1335,7 @@ class EcommerceController extends Controller
         $check = $r->validate([
           'name' => 'required|max:191',
           'color' => 'nullable|max:191',
-          'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+          'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
       //View =1=text,2=color,3=image

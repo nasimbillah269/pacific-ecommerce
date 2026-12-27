@@ -9,7 +9,8 @@ use App\Models\Post;
 use App\Models\PostExtra;
 use App\Models\Attribute;
 use Carbon\Carbon;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 
 function general(){
   return $general =General::first();
@@ -246,6 +247,11 @@ function pageTemplate($template=null){
   return Post::where('type',0)->where('template',$template)->first();
 }
 
+// Laravel 13 has its own Image facade, so Intervention is used directly
+function imageManager(){
+  return ImageManager::usingDriver(GdDriver::class);
+}
+
 function uploadFile($file, $src, $srcType, $fileUse, $author = null, $fileStatus = true) {
 
     // Security: both the extension sent by the browser and the type detected from the
@@ -328,7 +334,7 @@ function uploadFile($file, $src, $srcType, $fileUse, $author = null, $fileStatus
         $originalImagePath = public_path($path . '/' . $imgName);
         
         try {
-            $imgInstance = Image::make($originalImagePath);
+            $imgInstance = imageManager()->decodePath($originalImagePath);
             
             $width = $imgInstance->width();
             $height = $imgInstance->height();
@@ -338,14 +344,11 @@ function uploadFile($file, $src, $srcType, $fileUse, $author = null, $fileStatus
             $savePath = public_path($path . '/' . $mdImageName);
 
             if ($width > 400 || $height > 400) {
-                $imgInstance->resize(400, 400, function ($constraint) {
-                    $constraint->aspectRatio();
-                    $constraint->upsize();
-                });
+                $imgInstance->scaleDown(400, 400);
             }
             
             // কোয়ালিটি কম্প্রেস করে সেভ করা
-            $imgInstance->save($savePath, 65);
+            $imgInstance->save($savePath, quality: 65);
 
             // সফলভাবে সেভ হলে md পাটি বসবে
             $media->file_url_md = $mdFullPath;

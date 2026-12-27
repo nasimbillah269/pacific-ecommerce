@@ -49,7 +49,7 @@ class CustomerController extends Controller
                 'city' => 'nullable|numeric',
                 'postal_code' => 'nullable|max:20',
                 'address' => 'nullable|max:200',
-                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+                'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
             ]);
             $user->name =$r->name;
             $user->mobile =$r->mobile;

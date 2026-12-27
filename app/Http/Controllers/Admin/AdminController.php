@@ -748,7 +748,7 @@ class AdminController extends Controller
             'city' => 'nullable|numeric',
             'postal_code' => 'nullable|max:20',
             'profile' => 'nullable|max:1000',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
           ]);
           
           $user->name =$r->name;
@@ -1136,8 +1136,8 @@ public function mediesDelete(Request $request, $id) {
               'seo_title' => 'nullable|max:120',
               'seo_description' => 'nullable|max:200',
               'seo_keyword' => 'nullable|max:300',
-              'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
-              'banner' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+              'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+              'banner' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
           ]);
   
           $createDate = $r->created_at ? Carbon::parse($r->created_at . ' ' . Carbon::now()->format('H:i:s')) : Carbon::now();
@@ -1380,8 +1380,8 @@ public function clientsAction(Request $r,$action,$id=null){
         'name' => 'required|max:191',
         'seo_title' => 'nullable|max:200',
         'seo_desc' => 'nullable|max:250',
-        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-        'banner' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        'banner' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
     ]);
     
     $createDate = $r->created_at ? Carbon::parse($r->created_at . ' ' . Carbon::now()->format('H:i:s')) : Carbon::now();
@@ -1602,8 +1602,8 @@ public function brandsAction(Request $r,$action,$id=null){
           'name' => 'required|max:191',
           'seo_title' => 'nullable|max:200',
           'seo_desc' => 'nullable|max:250',
-          'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-          'banner' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+          'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
+          'banner' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
       ]);
       
       $createDate = $r->created_at ? Carbon::parse($r->created_at . ' ' . Carbon::now()->format('H:i:s')) : Carbon::now();
@@ -1763,9 +1763,9 @@ public function brandsAction(Request $r,$action,$id=null){
         $check = $r->validate([
             'name' => 'required|max:191',
             'location' => 'nullable|max:200',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:25600',
-            'banner' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'images.*' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:25600',
+            'banner' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $activeSlider =Attribute::where('type',1)->where('location',$r->location)->whereNotIn('id',[$slider->id])->first();
@@ -1915,8 +1915,8 @@ public function brandsAction(Request $r,$action,$id=null){
               'name' => 'nullable|max:191',
               'buttonText' => 'nullable|max:200',
               'buttonLink' => 'nullable|max:200',
-              'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
-              'banner' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+              'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+              'banner' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
           ]);
 
         $slide->name =$r->name;
@@ -2050,9 +2050,9 @@ public function brandsAction(Request $r,$action,$id=null){
         $check = $r->validate([
             'name' => 'required|max:191',
             'location' => 'nullable|max:200',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:25600',
-            'banner' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'images.*' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:25600',
+            'banner' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $activeGallery =Attribute::where('type',4)->where('location',$r->location)->whereNotIn('id',[$gallery->id])->first();
@@ -2199,7 +2199,7 @@ public function brandsAction(Request $r,$action,$id=null){
           
             $check = $r->validate([
                 'name' => 'required',
-                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+                'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
                 'status' => 'required|max:12',
             ]);
 
@@ -2583,7 +2583,7 @@ public function brandsAction(Request $r,$action,$id=null){
                'city' => 'nullable|max:191',
                'postal_code' => 'nullable|max:20',
                'role' => 'nullable|numeric',
-               'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+               'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
    
            ]);
    
@@ -2792,7 +2792,7 @@ public function brandsAction(Request $r,$action,$id=null){
               'city' => 'nullable|numeric',
               'created_at' => 'nullable|date|max:50',
               'postal_code' => 'nullable|max:20',
-              'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+              'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
           ]);
 
         $createDate = $r->created_at ? Carbon::parse($r->created_at . ' ' . Carbon::now()->format('H:i:s')) : Carbon::now();
@@ -3141,9 +3141,9 @@ public function brandsAction(Request $r,$action,$id=null){
             'meta_author' => 'nullable|max:100',
             'meta_title' => 'nullable|max:200',
             'meta_description' => 'nullable|max:200',
-            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'favicon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'banner' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'logo' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'favicon' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'banner' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $general->title=$r->title;

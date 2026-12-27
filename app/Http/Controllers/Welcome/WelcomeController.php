@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Welcome;
 
-use Image;
+use Intervention\Image\Encoders\AutoEncoder;
 use Auth;
 use Hash;
 use Str;
@@ -38,11 +38,20 @@ class WelcomeController extends Controller
         // Security: only images from our own upload folder, never remote URLs or other server files.
         $isUpload = is_string($r->imageUrl) && preg_match('#^public/medies/[\w\-./]+\.(jpe?g|png|gif|webp)$#i', $r->imageUrl) && !str_contains($r->imageUrl, '..');
         if($isUpload && is_numeric($r->weight) && is_numeric($r->height) && min($r->weight,$r->height) >= 1 && max($r->weight,$r->height) <= 2000){
-          $image = Image::make($r->imageUrl)->fit($r->weight,$r->height)->response();
+          $image = $this->imageResponse($r->imageUrl,$r->weight,$r->height);
         }else{
-          $image = Image::make('public/medies/noimage.jpg')->fit(200,200)->response();
+          $image = $this->imageResponse('public/medies/noimage.jpg',200,200);
         }
         return $image;
+    }
+    
+    private function imageResponse($path,$width=null,$height=null){
+        $image = imageManager()->decodePath(base_path($path));
+        if($width && $height){
+            $image->cover((int)$width,(int)$height);
+        }
+        $encoded = $image->encode(new AutoEncoder(quality: 90));
+        return response((string)$encoded)->header('Content-Type',$encoded->mediaType());
     }
     
     public function imageView2(Request $r,$template=null,$image=null){
@@ -74,13 +83,7 @@ class WelcomeController extends Controller
         //     }
         // }
         
-        $mImage =Image::make($filePath);
-        if($weight && $height){
-            $mImage=$mImage->fit($weight,$height);
-        }
-        $mImage=$mImage->response();
-        
-        return $mImage;
+        return $this->imageResponse($filePath,$weight,$height);
     }
     public function siteMapXml(Request $r){
         
