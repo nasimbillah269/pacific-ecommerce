@@ -93,7 +93,7 @@
 			    @if($product->weight_unit=='kg')
 			    <option value="kg" selected>KG</option>
 			    @endif
-			    <option value="gram" {{$product->weight_unit=='gram'?'selected':''}}>Gram</option>
+			    <option value="gram" {{$product->weight_unit=='gram'?'selected':''}}>gm</option>
 			</select>
 			<input type="number" step="any" min="0" name="weight_amount" 
 			value="{{$product->weight_amount?$product->weight_amount:old('weight_amount')}}" 
