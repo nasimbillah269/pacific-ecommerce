@@ -648,76 +648,47 @@ class AdminController extends Controller
     
     
         ///Reports  Summery Dashboard
-        $services30Days=Post::where('type',2)
-        ->where('status','active')
-        //->whereMonth('created_at', Carbon::now()->month)
-        //->whereYear('created_at', Carbon::now()->year)
+        // Each count uses the same rule as its own admin list page
+        $productsTotal=Post::where('type',2)->where('status','<>','temp')->count();
+
+        $customersMonth=User::whereIn('status',[0,1])
+        ->where('admin',false)
+        ->where('created_at','>=',Carbon::now()->startOfMonth())
         ->count();
 
-        $posts30Days=User::where('status','<>',2)
-        ->whereMonth('created_at', Carbon::now()->month)
-        ->whereYear('created_at', Carbon::now()->year)
-        ->count();
+        $adminsTotal=User::whereIn('status',[0,1])->where('admin',true)->count();
 
-        $pagesTotal=User::where('status','<>',2)
-        ->where('business',true)
-        ->count();
+        $pagesTotal=Post::where('type',0)->where('status','<>','temp')->count();
 
-        $todaySaleTotal=Order::latest()
-        ->where('order_type','pos_order')
-        ->whereNotIn('order_status',['temp','pending','cancelled'])
-        ->whereDate('created_at', Carbon::now())
-        ->sum('paid_amount');
-        
-        $GrandTotalToday=Order::latest()
-        ->where('order_type','pos_order')
-        ->whereNotIn('order_status',['temp','pending','cancelled'])
-        ->whereDate('created_at', Carbon::now())
-        ->sum('grand_total');
-        
-        $GrandTotalMonth=Order::latest()
-        ->where('order_type','pos_order')
-        ->whereNotIn('order_status',['temp','pending','cancelled'])
-        ->whereMonth('created_at', Carbon::now()->month)
-        ->whereYear('created_at', Carbon::now()->year)
-        ->sum('grand_total');
-        
-        $dueTotal=Order::latest()
-        ->where('order_type','pos_order')
-        ->whereNotIn('order_status',['temp','pending','cancelled'])
-        //->whereDate('created_at', Carbon::now())
-        ->sum('due_amount');
-        
-        $SuppGrandTotalToday=Order::latest()
-        ->where('order_type','purchase_order')
-        ->whereNotIn('order_status',['temp','pending','cancelled'])
-        ->whereDate('created_at', Carbon::now())
-        ->sum('grand_total');
-        
-        $SuppGrandTotalMonth=Order::latest()
-        ->where('order_type','purchase_order')
-        ->whereNotIn('order_status',['temp','pending','cancelled'])
-        ->whereMonth('created_at', Carbon::now()->month)
-        ->whereYear('created_at', Carbon::now()->year)
-        ->sum('grand_total');
-        
-        $SuppDueTotal =Order::latest()
-        ->where('order_type','purchase_order')
-        ->whereNotIn('order_status',['temp','pending','cancelled'])
-        //->whereDate('created_at', Carbon::now())
-        ->sum('due_amount');
+        // Sales = website + POS orders that are accepted (not pending or cancelled)
+        $salesSince=function($from){
+            return Order::whereIn('order_type',['customer_order','pos_order'])
+            ->whereNotIn('order_status',['temp','pending','cancelled'])
+            ->where('created_at','>=',$from)
+            ->sum('grand_total');
+        };
+
+        $orders=Order::where('order_type','customer_order')
+        ->where('order_status','<>','temp')
+        ->selectRaw('count(*) as total')
+        ->selectRaw("count(case when order_status = 'pending' then 1 end) as pending")
+        ->selectRaw("count(case when order_status = 'confirmed' then 1 end) as confirmed")
+        ->selectRaw("count(case when order_status = 'cancelled' then 1 end) as cancelled")
+        ->first();
 
         $reports=array(
-                    "services"=>$services30Days,
-                    "posts"=>$posts30Days,
+                    "products"=>$productsTotal,
+                    "customersMonth"=>$customersMonth,
+                    "admins"=>$adminsTotal,
                     "pages"=>$pagesTotal,
-                    "todaySaleTotal"=>$todaySaleTotal,
-                    "GrandTotalToday"=>$GrandTotalToday,
-                    "GrandTotalMonth"=>$GrandTotalMonth,
-                    "dueTotal"=>$dueTotal,
-                    "SuppGrandTotalToday"=>$SuppGrandTotalToday,
-                    "SuppGrandTotalMonth"=>$SuppGrandTotalMonth,
-                    "SuppDueTotal"=>$SuppDueTotal,
+                    "salesToday"=>$salesSince(Carbon::today()),
+                    "sales30Days"=>$salesSince(Carbon::today()->subDays(29)),
+                    "sales6Months"=>$salesSince(Carbon::today()->subMonthsNoOverflow(6)),
+                    "salesYear"=>$salesSince(Carbon::today()->subYearNoOverflow()),
+                    "orders"=>$orders->total,
+                    "ordersPending"=>$orders->pending,
+                    "ordersCancelled"=>$orders->cancelled,
+                    "ordersConfirmed"=>$orders->confirmed,
                 );
         ///Reports  Summery Dashboard
 

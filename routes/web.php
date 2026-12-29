@@ -73,6 +73,10 @@ Route::redirect('/admin','/admin-panel/dashboard');
 Route::redirect('/admin/dashboard','/admin-panel/dashboard');
 Route::redirect('/admin-panel','/admin-panel/dashboard');
 
+// Static pages: the text is in resources/views/welcome/pages, no database row needed
+Route::view('/about-us','welcome.pages.aboutUsStatic')->name('aboutUs');
+Route::view('/our-mission','welcome.pages.ourMissionStatic')->name('ourMission');
+
 Route::get('/{slug}',[WelcomeController::class,'pageView'])->name('pageView');
 
 //Customer Route Group Start

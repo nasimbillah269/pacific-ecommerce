@@ -226,7 +226,7 @@ class WelcomeController extends Controller
       //->select(['id','name','slug','addedby_id','created_at'])
       //->whereDate('created_at','<=',date('Y-m-d'))
       ->orderByDesc('id')
-      ->paginate(24);
+      ->paginate(32);
 
       collect($products->items())->map(function($item){
             $item->category_name =implode(' - ', $item->productCategories->pluck('name')->toArray());
@@ -495,7 +495,7 @@ class WelcomeController extends Controller
         })
         ->latest()
         ->orderByDesc('id')
-        ->paginate(12)->appends([
+        ->paginate(32)->appends([
           'search'=>$r->search,
           'category'=>$r->category,
         ]);

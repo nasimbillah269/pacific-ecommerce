@@ -384,11 +384,11 @@
 
             $(document).on('change keyup mouseup','.priceUpdate',function(){
 
-                var Rprice =parseInt($('.regular_price').val());
+                var Rprice =parseFloat($('.regular_price').val()) || 0;
 
                 var Dtype =$('.discounttype').val();
 
-                var discount =parseInt($('.discount').val());
+                var discount =parseFloat($('.discount').val()) || 0;
 
                 var final_price=0;
 
@@ -399,7 +399,7 @@
                 if(Dtype=='percent'){
 
                  if(discount < 100){
-                    final_price =Rprice - Rprice * discount /100 ;
+                    final_price =Math.round(Rprice - Rprice * discount /100); // saved as whole taka too
                   }else{
                     final_price =Rprice;
                   }
@@ -414,7 +414,7 @@
 
                 }
               
-              $('.final_price').val(final_price.toFixed(0));
+              $('.final_price').val(parseFloat(final_price.toFixed(2)));
 
             });
 

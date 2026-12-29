@@ -791,7 +791,7 @@ class EcommerceController extends Controller
     
     //     return "Successfully generated missing MD images for " . $count . " records!";
 
-    $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsCtg']['all']);
+    $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsOther']['category']);
     // Filter Action Start
 
       if($r->action){
@@ -908,7 +908,7 @@ class EcommerceController extends Controller
       }
 
       //Check Authorized User
-      $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsCtg']['all']);
+      $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsOther']['category']);
       if($allPer && $category->addedby_id!=Auth::id()){
         Session()->flash('error','You are unauthorized Try!!');
         return redirect()->route('admin.productsCategories');
@@ -1015,7 +1015,7 @@ class EcommerceController extends Controller
   
   public function productsTags(Request $r){
 
-      $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsCtg']['all']);
+      $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsOther']['tag']);
       // Filter Action Start
 
       if($r->action){
@@ -1097,7 +1097,7 @@ class EcommerceController extends Controller
       }
 
       //Check Authorized User
-      $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsCtg']['all']);
+      $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsOther']['tag']);
       if($allPer && $tag->addedby_id!=Auth::id()){
         Session()->flash('error','You are unauthorized Try!!');
         return redirect()->route('admin.productsTags');
@@ -1105,7 +1105,7 @@ class EcommerceController extends Controller
 
       if($action=='update'){
         $check = $r->validate([
-            'name' => 'required|max:191|unique:attributes,name,'.$tag->id,
+            'name' => 'required|max:191|unique:attributes,name,'.$tag->id.',id,type,10', // only against other tags
         ]);
 
         $tag->name=$r->name;

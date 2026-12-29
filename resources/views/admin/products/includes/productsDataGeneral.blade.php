@@ -1,7 +1,7 @@
 <div class="row">
 	<div class="form-group col-md-4">
 		<label>Regular Price</label>
-		<input type="number" name="regular_price" 
+		<input type="number" step="0.01" min="0" name="regular_price" 
 		value="{{$product->regular_price?$product->regular_price:old('regular_price')}}" 
 		data-url="{{route('admin.productsUpdateAjax',['regular_price',$product->id])}}" 
 		class="form-control productDataAjaxUpdate form-control-sm priceUpdate regular_price {{$errors->has('regular_price')?'error':''}}"
@@ -19,7 +19,7 @@
 				<option value="percent" {{$product->discount_type=='percent'?'selected':''}}>Percent (%)</option>
 				<option value="flat" {{$product->discount_type=='flat'?'selected':''}}>Flat (Currency)</option>
 			</select>
-			<input type="number" name="discount" 
+			<input type="number" step="0.01" min="0" name="discount" 
 			value="{{$product->discount?$product->discount:old('discount')}}" 
 			data-url="{{route('admin.productsUpdateAjax',['discount',$product->id])}}" 
 			class="form-control productDataAjaxUpdate form-control-sm discount priceUpdate {{$errors->has('discount')?'error':''}}" placeholder="Dicount">
@@ -90,9 +90,12 @@
 			data-url="{{route('admin.productsUpdateAjax',['weight_unit',$product->id])}}"
 			>
 			    <option value="">Select Unit</option>
-			    <option value="kg" {{$product->weight_unit=='kg'?'selected':''}}>KG</option>
+			    @if($product->weight_unit=='kg')
+			    <option value="kg" selected>KG</option>
+			    @endif
+			    <option value="gram" {{$product->weight_unit=='gram'?'selected':''}}>Gram</option>
 			</select>
-			<input type="number" name="weight_amount" 
+			<input type="number" step="any" min="0" name="weight_amount" 
 			value="{{$product->weight_amount?$product->weight_amount:old('weight_amount')}}" 
 			data-url="{{route('admin.productsUpdateAjax',['weight_amount',$product->id])}}" 
 		    class="form-control productDataAjaxUpdate form-control-sm {{$errors->has('weight_amount')?'error':''}}"
@@ -117,15 +120,6 @@
 	<!--    class="form-control productDataAjaxUpdate form-control-sm {{$errors->has('weight_per_quantity')?'error':''}}"-->
 	<!--		placeholder="weight kg per Quantity">-->
 	<!--</div>-->
-	<div class="form-group col-md-4">
-		<label>Ice KG Per/Quantity</label>
-		<input type="number" name="weight_per_ices" 
-		value="{{$product->weight_per_ices?$product->weight_per_ices:old('weight_per_ices')}}" 
-		data-url="{{route('admin.productsUpdateAjax',['weight_per_ices',$product->id])}}" 
-	    class="form-control productDataAjaxUpdate form-control-sm {{$errors->has('weight_per_ices')?'error':''}}"
-			placeholder="weight per Ice KG">
-
-	</div>
 </div>
 
 {{--<div class="row">

@@ -1122,6 +1122,30 @@ ul.cartListMedia li {
 .footer-ctg-head a:hover {
     color: #00ffb1;
 }
+/* About Us / Our Mission buttons, level with "Find us on map" */
+.footer-contact .footer-page-col {
+    margin-top: .5rem;
+}
+.site-footer .footer-page-btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 30px;
+    background: #ffffff;
+    color: #083c93;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+    transition: background .2s, color .2s, transform .2s;
+}
+.site-footer .footer-page-btn:hover,
+.site-footer .footer-page-btn:focus-visible {
+    background: #118ec9;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
 @media (max-width: 767px) {
     .footer-categories {
         margin-top: 1.2rem;
@@ -1182,7 +1206,11 @@ ul.cartListMedia li {
     .site-footer .footer-social {
         margin-bottom: 1rem !important;
     }
-    .footer-contact {
+    .footer-contact .footer-page-col {
+        margin-top: .9rem;
+    }
+    .footer-contact,
+    .footer-contact-inner {
         --bs-gutter-y: .9rem;
     }
     .footer-contact h6 {

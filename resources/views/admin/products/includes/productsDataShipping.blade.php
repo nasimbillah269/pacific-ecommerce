@@ -41,7 +41,7 @@
 			</select>
 			--}}
 			
-			<input type="number" name="weight_amount" 
+			<input type="number" step="any" min="0" name="weight_amount" 
 			value="{{$product->weight_amount?$product->weight_amount:old('weight_amount')}}" 
 			data-url="{{route('admin.productsUpdateAjax',['weight_amount',$product->id])}}" 
 		    class="form-control productDataAjaxUpdate form-control-sm {{$errors->has('weight_amount')?'error':''}}"
@@ -56,17 +56,17 @@
 			data-url="{{route('admin.productsUpdateAjax',['dimensions_unit',$product->id])}}" 
 		    class="form-control productDataAjaxUpdate form-control-sm {{$errors->has('dimensions_unit')?'error':''}}"
 			 placeholder="Unit (cm)">
-			<input type="number" name="dimensions_length" 
+			<input type="number" step="any" min="0" name="dimensions_length" 
 			value="{{$product->dimensions_length?$product->dimensions_length:old('dimensions_length')}}" 
 			data-url="{{route('admin.productsUpdateAjax',['dimensions_length',$product->id])}}" 
 		    class="form-control productDataAjaxUpdate form-control-sm {{$errors->has('dimensions_length')?'error':''}}"
 			placeholder="Length">
-			<input type="number" name="dimensions_width" 
+			<input type="number" step="any" min="0" name="dimensions_width" 
 			value="{{$product->dimensions_width?$product->dimensions_width:old('dimensions_width')}}" 
 			data-url="{{route('admin.productsUpdateAjax',['dimensions_width',$product->id])}}" 
 		    class="form-control productDataAjaxUpdate form-control-sm {{$errors->has('dimensions_width')?'error':''}}"
 			placeholder="Width">
-			<input type="number" name="dimensions_height" 
+			<input type="number" step="any" min="0" name="dimensions_height" 
 			value="{{$product->dimensions_height?$product->dimensions_height:old('dimensions_height')}}" 
 			data-url="{{route('admin.productsUpdateAjax',['dimensions_height',$product->id])}}" 
 		    class="form-control productDataAjaxUpdate form-control-sm {{$errors->has('dimensions_height')?'error':''}}"

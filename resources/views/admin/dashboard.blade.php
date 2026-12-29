@@ -29,7 +29,7 @@
                                     <i class="fas fa-stream font-large-2 p-1"></i>
                                 </span>
                                 <div class="stats-amount mr-3">
-                                    <h3 class="heading-text text-bold-600">{{$reports['services']}}</h3>
+                                    <h3 class="heading-text text-bold-600">{{$reports['products']}}</h3>
                                     <p class="sub-heading">Products</p>
                                 </div>
                                 <span class="inc-dec-percentage">
@@ -43,7 +43,7 @@
                                     <i class="fas fa-users font-large-2 p-1"></i>
                                 </span>
                                 <div class="stats-amount mr-3">
-                                    <h3 class="heading-text text-bold-600">{{$reports['posts']}}</h3>
+                                    <h3 class="heading-text text-bold-600">{{$reports['customersMonth']}}</h3>
                                     <p class="sub-heading">Customers</p>
                                 </div>
                                 <span class="inc-dec-percentage">
@@ -57,7 +57,7 @@
                                     <i class="fas fa-user-tie font-large-2 p-1"></i>
                                 </span>
                                 <div class="stats-amount mr-3">
-                                    <h3 class="heading-text text-bold-600">{{$reports['pages']}}</h3>
+                                    <h3 class="heading-text text-bold-600">{{$reports['admins']}}</h3>
                                     <p class="sub-heading">Admin User</p>
                                 </div>
                                 <span class="inc-dec-percentage">
@@ -95,7 +95,7 @@
                                     <i class="fas fa-usd font-large-2 p-1"></i>
                                 </span>
                                 <div class="stats-amount mr-3">
-                                    <h3 class="heading-text text-bold-600">{{$reports['todaySaleTotal']}}</h3>
+                                    <h3 class="heading-text text-bold-600">{{priceFormat($reports['salesToday'])}}</h3>
                                     <p class="sub-heading">Sales ({{general()->currency}})</p>
                                 </div>
                                 <span class="inc-dec-percentage">
@@ -109,7 +109,7 @@
                                     <i class="fas fa-usd font-large-2 p-1"></i>
                                 </span>
                                 <div class="stats-amount mr-3">
-                                    <h3 class="heading-text text-bold-600">{{$reports['posts']}}</h3>
+                                    <h3 class="heading-text text-bold-600">{{priceFormat($reports['sales30Days'])}}</h3>
                                     <p class="sub-heading">Sales ({{general()->currency}})</p>
                                 </div>
                                 <span class="inc-dec-percentage">
@@ -123,7 +123,7 @@
                                     <i class="fas fa-usd font-large-2 p-1"></i>
                                 </span>
                                 <div class="stats-amount mr-3">
-                                    <h3 class="heading-text text-bold-600">{{$reports['pages']}}</h3>
+                                    <h3 class="heading-text text-bold-600">{{priceFormat($reports['sales6Months'])}}</h3>
                                     <p class="sub-heading">Sales ({{general()->currency}})</p>
                                 </div>
                                 <span class="inc-dec-percentage">
@@ -137,7 +137,7 @@
                                     <i class="fas fa-usd font-large-2 p-1"></i>
                                 </span>
                                 <div class="stats-amount mr-3">
-                                    <h3 class="heading-text text-bold-600">{{$reports['pages']}}</h3>
+                                    <h3 class="heading-text text-bold-600">{{priceFormat($reports['salesYear'])}}</h3>
                                     <p class="sub-heading">Sales ({{general()->currency}})</p>
                                 </div>
                                 <span class="inc-dec-percentage">
@@ -161,7 +161,7 @@
                                     <i class="fa fa-archive font-large-2 p-1"></i>
                                 </span>
                                 <div class="stats-amount mr-3">
-                                    <h3 class="heading-text text-bold-600">{{$reports['todaySaleTotal']}}</h3>
+                                    <h3 class="heading-text text-bold-600">{{$reports['orders']}}</h3>
                                     <p class="sub-heading">Orders</p>
                                 </div>
                                 {{--<span class="inc-dec-percentage">
@@ -175,7 +175,7 @@
                                     <i class="fa fa-archive font-large-2 p-1"></i>
                                 </span>
                                 <div class="stats-amount mr-3">
-                                    <h3 class="heading-text text-bold-600">{{$reports['posts']}}</h3>
+                                    <h3 class="heading-text text-bold-600">{{$reports['ordersPending']}}</h3>
                                     <p class="sub-heading">Pending Orders</p>
                                 </div>
                                 {{--<span class="inc-dec-percentage">
@@ -189,8 +189,8 @@
                                     <i class="fa fa-archive font-large-2 p-1"></i>
                                 </span>
                                 <div class="stats-amount mr-3">
-                                    <h3 class="heading-text text-bold-600">{{$reports['pages']}}</h3>
-                                    <p class="sub-heading">Cencelled Orders</p>
+                                    <h3 class="heading-text text-bold-600">{{$reports['ordersCancelled']}}</h3>
+                                    <p class="sub-heading">Cancelled Orders</p>
                                 </div>
                                 {{--<span class="inc-dec-percentage">
                                     <small class="primary"><i class="fa fa-arrow-up"></i> 6 Month </small>
@@ -203,7 +203,7 @@
                                     <i class="fa fa-archive font-large-2 p-1"></i>
                                 </span>
                                 <div class="stats-amount mr-3">
-                                    <h3 class="heading-text text-bold-600">{{$reports['pages']}}</h3>
+                                    <h3 class="heading-text text-bold-600">{{$reports['ordersConfirmed']}}</h3>
                                     <p class="sub-heading">Confirm Orders</p>
                                 </div>
                                 {{--<span class="inc-dec-percentage">

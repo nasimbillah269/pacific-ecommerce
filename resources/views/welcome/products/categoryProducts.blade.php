@@ -63,6 +63,14 @@
     padding-top: 30px;
 }
 
+.categoryProductGrid > .container-fluid {
+    max-width: 1800px;
+}
+
+.categoryProductGrid .product-grid-item {
+    padding: 4px;
+}
+
 .addTo {
     color: #fff;
     border: none;
@@ -191,11 +199,11 @@
 
 <div class="product-grids categoryProductGrid">
     
-    <div class="container">
+    <div class="container-fluid">
         
         <div class="row">
             @foreach($products as $product)
-                <div class="col-6 col-md-2">
+                <div class="product-grid-item">
                  @include(welcomeTheme().'products.includes.productCard')
                  </div>
             @endforeach

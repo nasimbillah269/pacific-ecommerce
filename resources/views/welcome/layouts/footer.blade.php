@@ -59,13 +59,21 @@
         <p class="mb-0 footer-line"><span class="footer-item">Boardbazar, National University-1704,</span> <span class="footer-item">Gazipur City</span></p>
         <a href="https://maps.app.goo.gl/uSLz2ibZMv5RQRHC8" target="_blank" class="d-inline-block mt-2 small findmap">Find us on map</a>
       </div>
-      <div class="col-md-3">
-        <h6>Phone</h6>
-        <p class="mb-1 footer-line footer-sep"><a class="footer-item" href="tel:+8801722955573">+880 1722-955573</a> <a class="footer-item" href="tel:+8801824242129">+880 1824-242129</a></p>
-      </div>
-      <div class="col-md-3">
-        <h6>Email</h6>
-        <p class="mb-0 footer-line footer-sep"><a class="footer-item" href="mailto:info@pacificnit.com">info@pacificnit.com</a> <a class="footer-item" href="mailto:pacificnit24@gmail.com">pacificnit24@gmail.com</a></p>
+      <div class="col-md-6">
+        <div class="row justify-content-center g-4 footer-contact-inner">
+          <div class="col-md-6">
+            <h6>Phone</h6>
+            <p class="mb-0 footer-line footer-sep"><a class="footer-item" href="tel:+8801722955573">+880 1722-955573</a> <a class="footer-item" href="tel:+8801824242129">+880 1824-242129</a></p>
+          </div>
+          <div class="col-md-6">
+            <h6>Email</h6>
+            <p class="mb-0 footer-line footer-sep"><a class="footer-item" href="mailto:info@pacificnit.com">info@pacificnit.com</a> <a class="footer-item" href="mailto:pacificnit24@gmail.com">pacificnit24@gmail.com</a></p>
+          </div>
+          <div class="col-12 d-flex justify-content-center justify-content-md-start gap-2 footer-page-col">
+            <a class="footer-page-btn" href="{{route('aboutUs')}}">About Us</a>
+            <a class="footer-page-btn" href="{{route('ourMission')}}">Our Mission</a>
+          </div>
+        </div>
       </div>
     </div>
 

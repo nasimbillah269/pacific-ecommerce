@@ -8,6 +8,10 @@
 <meta property="og:image" content="{assetUrl(general()->logo())}" />
 <meta property="og:url" content="{{route('productSearch')}}" />
 @endsection @push('css')
+<style>
+    .searchResultPage > .container-fluid { max-width: 1800px; }
+    .searchResultPage .product-grid-item { padding: 4px; }
+</style>
 @endpush 
 
 @section('contents')
@@ -22,15 +26,15 @@
 </div>
 <!-- End of Page Header -->
 
-<div class="categoryPage">
-    <div class="container">
+<div class="categoryPage searchResultPage">
+    <div class="container-fluid">
         <div class="products-section">
             <div class="featured-products">
                 <div class="product-grids categoryProductGrid">
                     @if($products->count() > 0)
                     <div class="row">
                         @foreach($products as $product)
-                        <div class="col-md-3 col-6" style="padding: 10px;">
+                        <div class="product-grid-item">
                             @include(general()->theme.'.products.includes.productCard')
                         </div>
                         @endforeach

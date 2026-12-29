@@ -8,6 +8,7 @@
 <meta property="og:image" content="{!!general()->meta_description!!}" />
 <meta property="og:url" content="{{route('index')}}" />
 @endsection @push('css')
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet" />
 <style type="text/css">
     .invoice-inner {
         padding: 10px 20px;
@@ -103,12 +104,6 @@
         margin-top: 100px;
     }
 
-    @media print {
-        tr.headerTable td {
-            border-color: red;
-        }
-    }
-
     @media only screen and (max-width: 567px) {
         .invoice-inner {
             padding: 10px;
@@ -190,50 +185,52 @@
                         </p>
                         <div class="invoicePage PrintAreaContact">
                             <style>
-                                @media print {
-                                    .invoice-inner{
-                                        background-color: #fff;
-                                        padding: 30px ;
-                                        margin: 30px 0;
-                                        height: 100%;
-                                    }
-                                    .invoice-header{
-                                        margin-bottom: 25px;
-                                    }
-                                    .invoice-header h6,
-                                    p {
-                                        margin: 0;
-                                        line-height: 15px;
-                                        font-size: 12px;
-                                        color: black;
-                                    }
-                                    
-                                    .mainTable{
-                                        margin: 20px 0 100px;
-                                    }
-                                    
-                                    .invoice-header h6, p {
-                                        margin: 5px 0!important;
-                                    }
-                                    
-                                    .mainproducttable td {
-                                        border: 1px solid #c1c1c1;
-                                        padding: 5px;
-                                    }
-                                    
-                                    .invoice-header img {
-                                        border-radius: 5px !important;
-                                    }
-                                    
-                                    .invoice-inner h2 {
-                                        color: #000!important;
-                                        margin-top: 15px!important;
-                                    }
-                                    
-                                    .tableOrderinfo td, tr{
-                                        color: #000!important;
-                                    }
-                                }
+@media print {
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+    html,
+    body {
+        background: #fff !important;
+        min-width: 0 !important;
+    }
+    .PrintAreaContact,
+    .PrintAreaContact * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .PrintAreaContact .invoiceContainer {
+        max-width: 100%;
+        padding: 0 1px;
+    }
+    .PrintAreaContact .invoice-inner {
+        background: #fff;
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+    .PrintAreaContact .table-responsive {
+        overflow: visible;
+    }
+    .PrintAreaContact .tableOrderinfo td,
+    .PrintAreaContact tr.headerTable td {
+        white-space: nowrap;
+    }
+    /* A4 is narrower than the md breakpoint, so these would stack */
+    .PrintAreaContact .col-md-5 {
+        flex: 0 0 auto;
+        width: 41.66666667%;
+    }
+    .PrintAreaContact .col-md-6 {
+        flex: 0 0 auto;
+        width: 50%;
+    }
+    .PrintAreaContact .col-md-7 {
+        flex: 0 0 auto;
+        width: 58.33333333%;
+    }
+}
                             </style>
                             <div class="container invoiceContainer">
                                 <div class="invoice-inner">
@@ -392,7 +389,8 @@
 
     <script type="text/javascript">
         $("#PrintAction").on("click", function () {
-            $(".PrintAreaContact").printThis();
+            // importStyle: the page design is in <style> tags, printThis skips those by default
+            $('.PrintAreaContact').printThis({ importStyle: true, printDelay: 800 });
         });
     </script>
 

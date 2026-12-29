@@ -130,7 +130,7 @@
                                 <td>
                                     <span><a href="{{route('productView',$product->slug?:'no-slug')}}" target="_blank">{{$product->name}}</a></span>
                                     <br/>
-                                    <span style="color: #ccc;"><b style="color: #1ab394;">{{general()->currency}}</b> {{priceFormat($product->final_price)}} / {{$product->productWeight()}}</span>
+                                    <span style="color: #ccc;"><b style="color: #1ab394;">{{general()->currency}}</b> {{priceFormat($product->final_price)}}</span>
 
                                     @if($product->fetured==true)
                                     <span><i class="fa fa-star" style="color: #1ab394;"></i></span>
