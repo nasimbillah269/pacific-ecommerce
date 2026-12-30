@@ -983,6 +983,8 @@ public function mediesDelete(Request $request, $id) {
             }elseif($r->action==4){
               $data->fetured=false;
               $data->save();
+            }elseif($r->action==5 && $data->isFixedPage()){
+              // Linked in the footer: can be edited, not deleted
             }elseif($r->action==5){
               //Page Extra Data Delete
               PostExtra::where('type',0)->where('src_id',$data->id)->delete();
@@ -1016,7 +1018,9 @@ public function mediesDelete(Request $request, $id) {
   
       //Filter Action End
   
-      $pages=Post::latest()->where('type',0)->where('status','<>','temp')
+      Post::prepareFixedPages();
+
+      $pages=Post::orderByRaw('slug in (?,?) desc',array_keys(Post::FIXED_PAGES))->latest()->where('type',0)->where('status','<>','temp')
       ->where(function($q) use ($r,$allPer) {
   
           if($r->search){
@@ -1144,7 +1148,9 @@ public function mediesDelete(Request $request, $id) {
 
           $slug =Str::slug($r->name);
   
-          if($slug==null){
+          if($page->isFixedPage()){
+            // the address stays the same even when the name changes
+          }elseif($slug==null){
             $page->slug=$page->id;
           }else{
             if(Post::where('type',0)->where('slug',$slug)->whereNotIn('id',[$page->id])->count() >0){
@@ -1188,6 +1194,11 @@ public function mediesDelete(Request $request, $id) {
   
         }
   
+        if($action=='delete' && $page->isFixedPage()){
+          Session()->flash('error','This page is linked in the footer. You can edit it, but not delete it.');
+          return redirect()->back();
+        }
+
         if($action=='delete'){
           
           //Page Extra Data Delete

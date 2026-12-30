@@ -379,6 +379,13 @@ class WelcomeController extends Controller
     }
 
 
+    // About Us and Our Mission
+    public function fixedPage(Request $r){
+      $page =Post::fixedPage($r->path());
+
+      return view(welcomeTheme().'pages.staticPage',compact('page'));
+    }
+
     public function pageView($slug){
       $page =Post::latest()->where('type',0)->where('slug',$slug)->first();
 

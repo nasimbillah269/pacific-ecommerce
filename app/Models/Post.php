@@ -49,6 +49,48 @@ class Post extends Model
      * 
      * *********/
 
+    // Pages the footer links to: fixed address, always present, text editable in admin > Pages
+    const FIXED_PAGES =['about-us'=>'About Us','our-mission'=>'Our Mission'];
+
+    public static function fixedPage($slug){
+        $page =self::latest()->where('type',0)->where('slug',$slug)->first();
+        if(!$page){
+            $page =new self();
+            $page->type =0;
+            $page->slug =$slug;
+            $page->name =self::FIXED_PAGES[$slug];
+        }
+        return $page;
+    }
+
+    public function isFixedPage(){
+        return $this->type==0 && isset(self::FIXED_PAGES[$this->slug]);
+    }
+
+    // Empty, or the unusable shortcodes left from the old WordPress site
+    public function needsDefaultText(){
+        return trim((string)$this->description)==='' || str_contains($this->description,'[ux_');
+    }
+
+    public function fixedPageText(){
+        return $this->needsDefaultText()?trim(view('welcome.pages.defaults.'.$this->slug)->render()):$this->description;
+    }
+
+    // Puts the default text in the database so that it can be edited in admin
+    public static function prepareFixedPages(){
+        foreach(array_keys(self::FIXED_PAGES) as $slug){
+            $page =self::fixedPage($slug);
+            if($page->needsDefaultText()){
+                $page->description =$page->fixedPageText();
+                if(!$page->exists){
+                    $page->status ='active';
+                    $page->addedby_id =\Auth::id();
+                }
+                $page->save();
+            }
+        }
+    }
+
     public function imageFile(){
     	return $this->hasOne(Media::class,'src_id')->where('src_type',1)->where('use_Of_file',1);
     }

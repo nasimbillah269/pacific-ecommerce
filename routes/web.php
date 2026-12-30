@@ -73,9 +73,9 @@ Route::redirect('/admin','/admin-panel/dashboard');
 Route::redirect('/admin/dashboard','/admin-panel/dashboard');
 Route::redirect('/admin-panel','/admin-panel/dashboard');
 
-// Static pages: the text is in resources/views/welcome/pages, no database row needed
-Route::view('/about-us','welcome.pages.aboutUsStatic')->name('aboutUs');
-Route::view('/our-mission','welcome.pages.ourMissionStatic')->name('ourMission');
+// Edited in admin > Pages; they work even before the database has a row for them
+Route::get('/about-us',[WelcomeController::class,'fixedPage'])->name('aboutUs');
+Route::get('/our-mission',[WelcomeController::class,'fixedPage'])->name('ourMission');
 
 Route::get('/{slug}',[WelcomeController::class,'pageView'])->name('pageView');
 

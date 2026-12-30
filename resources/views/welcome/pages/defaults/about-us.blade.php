@@ -1,7 +1,3 @@
-@extends('welcome.pages.staticPage')
-@section('pageName', 'About Us')
-
-@section('pageText')
 <h3>Spare parts for SHIMA SEIKI Machines</h3>
 <ul>
 <li><strong>Shima Seiki Cam</strong> (Stitch Cam, Bridge Cam, Sinker Cam, Transfer Cam, KCC 1613, KCC 1607, NAC 0148)</li>
@@ -147,4 +143,3 @@
 </ul>
 <p>NIT ORME is exporting its products and goods to more than 40 countries abroad all over the world.</p>
 <p>The main goal of NIT ORME is to increase its export capacity to the foreign markets, following the last invention and discoveries of the technology.</p>
-@endsection
